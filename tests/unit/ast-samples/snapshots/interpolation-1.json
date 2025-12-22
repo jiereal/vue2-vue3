@@ -1,0 +1,24 @@
+{
+  "type": 1,
+  "tag": "span",
+  "attrsList": [],
+  "attrsMap": {},
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 2,
+      "expression": "_s(msg)",
+      "tokens": [
+        {
+          "@binding": "msg"
+        }
+      ],
+      "text": "{{ msg }}",
+      "static": false
+    }
+  ],
+  "plain": true,
+  "static": false,
+  "staticRoot": false
+}

@@ -1,0 +1,47 @@
+{
+  "type": 1,
+  "tag": "transition",
+  "attrsList": [
+    {
+      "name": "name",
+      "value": "fade"
+    }
+  ],
+  "attrsMap": {
+    "name": "fade"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 1,
+      "tag": "p",
+      "attrsList": [],
+      "attrsMap": {
+        "v-if": "show"
+      },
+      "rawAttrsMap": {},
+      "parent": "[Circular]",
+      "children": [
+        {
+          "type": 3,
+          "text": "hello"
+        }
+      ],
+      "if": "show",
+      "ifConditions": "[Circular]",
+      "plain": true,
+      "staticRoot": false,
+      "ifProcessed": true
+    }
+  ],
+  "plain": false,
+  "attrs": [
+    {
+      "name": "name",
+      "value": "\"fade\""
+    }
+  ],
+  "static": false,
+  "staticRoot": false
+}

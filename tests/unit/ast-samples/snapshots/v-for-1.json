@@ -1,0 +1,32 @@
+{
+  "type": 1,
+  "tag": "li",
+  "attrsList": [],
+  "attrsMap": {
+    "v-for": "(item,i) in list",
+    ":key": "i"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 2,
+      "expression": "_s(item)",
+      "tokens": [
+        {
+          "@binding": "item"
+        }
+      ],
+      "text": "{{ item }}",
+      "static": false
+    }
+  ],
+  "for": "list",
+  "alias": "item",
+  "iterator1": "i",
+  "key": "i",
+  "plain": false,
+  "static": false,
+  "staticRoot": false,
+  "forProcessed": true
+}

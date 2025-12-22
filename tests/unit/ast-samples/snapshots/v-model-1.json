@@ -1,0 +1,40 @@
+{
+  "type": 1,
+  "tag": "input",
+  "attrsList": [
+    {
+      "name": "v-model",
+      "value": "val"
+    }
+  ],
+  "attrsMap": {
+    "v-model": "val"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "plain": false,
+  "hasBindings": true,
+  "directives": [
+    {
+      "name": "model",
+      "rawName": "v-model",
+      "value": "val",
+      "arg": null,
+      "isDynamicArg": false
+    }
+  ],
+  "static": false,
+  "staticRoot": false,
+  "props": [
+    {
+      "name": "value",
+      "value": "(val)"
+    }
+  ],
+  "events": {
+    "input": {
+      "value": "if($event.target.composing)return;val=$event.target.value"
+    }
+  }
+}

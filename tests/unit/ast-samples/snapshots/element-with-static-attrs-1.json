@@ -1,0 +1,28 @@
+{
+  "type": 1,
+  "tag": "div",
+  "attrsList": [
+    {
+      "name": "id",
+      "value": "app"
+    }
+  ],
+  "attrsMap": {
+    "id": "app",
+    "class": "box"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "plain": false,
+  "staticClass": "\"box\"",
+  "attrs": [
+    {
+      "name": "id",
+      "value": "\"app\""
+    }
+  ],
+  "static": true,
+  "staticInFor": false,
+  "staticRoot": false
+}

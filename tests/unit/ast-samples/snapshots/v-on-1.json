@@ -1,0 +1,32 @@
+{
+  "type": 1,
+  "tag": "button",
+  "attrsList": [
+    {
+      "name": "@click",
+      "value": "handleClick"
+    }
+  ],
+  "attrsMap": {
+    "@click": "handleClick"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 3,
+      "text": "OK",
+      "static": true
+    }
+  ],
+  "plain": false,
+  "hasBindings": true,
+  "events": {
+    "click": {
+      "value": "handleClick",
+      "dynamic": false
+    }
+  },
+  "static": false,
+  "staticRoot": false
+}

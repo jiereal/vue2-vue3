@@ -1,0 +1,23 @@
+{
+  "type": 1,
+  "tag": "div",
+  "attrsList": [],
+  "attrsMap": {
+    "v-if": "ok"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 3,
+      "text": "A",
+      "static": true
+    }
+  ],
+  "if": "ok",
+  "ifConditions": "[Circular]",
+  "plain": true,
+  "static": false,
+  "staticRoot": false,
+  "ifProcessed": true
+}

@@ -1,0 +1,15 @@
+{
+  "type": 1,
+  "tag": "component",
+  "attrsList": [],
+  "attrsMap": {
+    ":is": "current"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "plain": false,
+  "component": "current",
+  "static": false,
+  "staticRoot": false
+}

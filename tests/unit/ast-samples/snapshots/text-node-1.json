@@ -1,0 +1,19 @@
+{
+  "type": 1,
+  "tag": "span",
+  "attrsList": [],
+  "attrsMap": {},
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 3,
+      "text": "hello",
+      "static": true
+    }
+  ],
+  "plain": true,
+  "static": true,
+  "staticInFor": false,
+  "staticRoot": false
+}

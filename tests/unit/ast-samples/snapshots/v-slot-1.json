@@ -1,0 +1,40 @@
+{
+  "type": 1,
+  "tag": "Comp",
+  "attrsList": [],
+  "attrsMap": {},
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "scopedSlots": {
+    "\"default\"": {
+      "type": 1,
+      "tag": "template",
+      "attrsList": [],
+      "attrsMap": {
+        "#default": "{ row }"
+      },
+      "rawAttrsMap": {},
+      "parent": "[Circular]",
+      "children": [
+        {
+          "type": 2,
+          "expression": "_s(row.name)",
+          "tokens": [
+            {
+              "@binding": "row.name"
+            }
+          ],
+          "text": "{{ row.name }}"
+        }
+      ],
+      "plain": false,
+      "slotScope": "{ row }",
+      "slotTarget": "\"default\"",
+      "slotTargetDynamic": false
+    }
+  },
+  "plain": false,
+  "static": false,
+  "staticRoot": false
+}
