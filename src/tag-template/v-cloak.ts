@@ -1,4 +1,4 @@
-import t from '@babel/types'
+import * as t from '@babel/types'
 import { ASTElement } from 'vue-template-compiler'
 import { createLogger } from './logger'
 const debug = createLogger('v-cloak')

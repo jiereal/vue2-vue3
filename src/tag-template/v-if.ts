@@ -1,5 +1,6 @@
-import t from '@babel/types'
+import * as t from '@babel/types'
 import { ASTElement } from 'vue-template-compiler'
+import { buildElement } from './element'
 import { createLogger } from './logger'
 const debug = createLogger('v-if')
 
@@ -19,7 +20,7 @@ export function makeConditional(
   const [first, ...rest] = el.ifConditions
   debug('processing first condition exp=%s', first.exp)
   const cond = t.conditionalExpression(
-    t.identifier(first.exp!),
+    first.exp ? t.identifier(first.exp) : t.booleanLiteral(true),
     buildElement(first.block), // 假设外部已实现 buildElement
     rest.length
       ? makeConditional({ ...el, ifConditions: rest } as any)
@@ -28,6 +29,3 @@ export function makeConditional(
   debug('makeConditional exit')
   return cond
 }
-
-/** 临时引用外部 buildElement，将在 index 中注入 */
-declare function buildElement(el: ASTElement): t.JSXElement

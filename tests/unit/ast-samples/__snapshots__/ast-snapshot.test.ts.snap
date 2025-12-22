@@ -1,0 +1,331 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ASTElement 数据结构示例 dynamic component 1`] = `
+"{
+  "type": 1,
+  "tag": "component",
+  "attrsList": [],
+  "attrsMap": {
+    ":is": "current"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "plain": false,
+  "component": "current",
+  "static": false,
+  "staticRoot": false
+}"
+`;
+
+exports[`ASTElement 数据结构示例 element with static attrs 1`] = `
+"{
+  "type": 1,
+  "tag": "div",
+  "attrsList": [
+    {
+      "name": "id",
+      "value": "app"
+    }
+  ],
+  "attrsMap": {
+    "id": "app",
+    "class": "box"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "plain": false,
+  "staticClass": "\\"box\\"",
+  "attrs": [
+    {
+      "name": "id",
+      "value": "\\"app\\""
+    }
+  ],
+  "static": true,
+  "staticInFor": false,
+  "staticRoot": false
+}"
+`;
+
+exports[`ASTElement 数据结构示例 interpolation 1`] = `
+"{
+  "type": 1,
+  "tag": "span",
+  "attrsList": [],
+  "attrsMap": {},
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 2,
+      "expression": "_s(msg)",
+      "tokens": [
+        {
+          "@binding": "msg"
+        }
+      ],
+      "text": "{{ msg }}",
+      "static": false
+    }
+  ],
+  "plain": true,
+  "static": false,
+  "staticRoot": false
+}"
+`;
+
+exports[`ASTElement 数据结构示例 text node 1`] = `
+"{
+  "type": 1,
+  "tag": "span",
+  "attrsList": [],
+  "attrsMap": {},
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 3,
+      "text": "hello",
+      "static": true
+    }
+  ],
+  "plain": true,
+  "static": true,
+  "staticInFor": false,
+  "staticRoot": false
+}"
+`;
+
+exports[`ASTElement 数据结构示例 transition 1`] = `
+"{
+  "type": 1,
+  "tag": "transition",
+  "attrsList": [
+    {
+      "name": "name",
+      "value": "fade"
+    }
+  ],
+  "attrsMap": {
+    "name": "fade"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 1,
+      "tag": "p",
+      "attrsList": [],
+      "attrsMap": {
+        "v-if": "show"
+      },
+      "rawAttrsMap": {},
+      "parent": "[Circular]",
+      "children": [
+        {
+          "type": 3,
+          "text": "hello"
+        }
+      ],
+      "if": "show",
+      "ifConditions": "[Circular]",
+      "plain": true,
+      "staticRoot": false,
+      "ifProcessed": true
+    }
+  ],
+  "plain": false,
+  "attrs": [
+    {
+      "name": "name",
+      "value": "\\"fade\\""
+    }
+  ],
+  "static": false,
+  "staticRoot": false
+}"
+`;
+
+exports[`ASTElement 数据结构示例 v-for 1`] = `
+"{
+  "type": 1,
+  "tag": "li",
+  "attrsList": [],
+  "attrsMap": {
+    "v-for": "(item,i) in list",
+    ":key": "i"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 2,
+      "expression": "_s(item)",
+      "tokens": [
+        {
+          "@binding": "item"
+        }
+      ],
+      "text": "{{ item }}",
+      "static": false
+    }
+  ],
+  "for": "list",
+  "alias": "item",
+  "iterator1": "i",
+  "key": "i",
+  "plain": false,
+  "static": false,
+  "staticRoot": false,
+  "forProcessed": true
+}"
+`;
+
+exports[`ASTElement 数据结构示例 v-if / v-else-if / v-else 1`] = `
+"{
+  "type": 1,
+  "tag": "div",
+  "attrsList": [],
+  "attrsMap": {
+    "v-if": "ok"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 3,
+      "text": "A",
+      "static": true
+    }
+  ],
+  "if": "ok",
+  "ifConditions": "[Circular]",
+  "plain": true,
+  "static": false,
+  "staticRoot": false,
+  "ifProcessed": true
+}"
+`;
+
+exports[`ASTElement 数据结构示例 v-model 1`] = `
+"{
+  "type": 1,
+  "tag": "input",
+  "attrsList": [
+    {
+      "name": "v-model",
+      "value": "val"
+    }
+  ],
+  "attrsMap": {
+    "v-model": "val"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "plain": false,
+  "hasBindings": true,
+  "directives": [
+    {
+      "name": "model",
+      "rawName": "v-model",
+      "value": "val",
+      "arg": null,
+      "isDynamicArg": false
+    }
+  ],
+  "static": false,
+  "staticRoot": false,
+  "props": [
+    {
+      "name": "value",
+      "value": "(val)"
+    }
+  ],
+  "events": {
+    "input": {
+      "value": "if($event.target.composing)return;val=$event.target.value"
+    }
+  }
+}"
+`;
+
+exports[`ASTElement 数据结构示例 v-on 1`] = `
+"{
+  "type": 1,
+  "tag": "button",
+  "attrsList": [
+    {
+      "name": "@click",
+      "value": "handleClick"
+    }
+  ],
+  "attrsMap": {
+    "@click": "handleClick"
+  },
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [
+    {
+      "type": 3,
+      "text": "OK",
+      "static": true
+    }
+  ],
+  "plain": false,
+  "hasBindings": true,
+  "events": {
+    "click": {
+      "value": "handleClick",
+      "dynamic": false
+    }
+  },
+  "static": false,
+  "staticRoot": false
+}"
+`;
+
+exports[`ASTElement 数据结构示例 v-slot 1`] = `
+"{
+  "type": 1,
+  "tag": "Comp",
+  "attrsList": [],
+  "attrsMap": {},
+  "rawAttrsMap": {},
+  "parent": "[Circular]",
+  "children": [],
+  "scopedSlots": {
+    "\\"default\\"": {
+      "type": 1,
+      "tag": "template",
+      "attrsList": [],
+      "attrsMap": {
+        "#default": "{ row }"
+      },
+      "rawAttrsMap": {},
+      "parent": "[Circular]",
+      "children": [
+        {
+          "type": 2,
+          "expression": "_s(row.name)",
+          "tokens": [
+            {
+              "@binding": "row.name"
+            }
+          ],
+          "text": "{{ row.name }}"
+        }
+      ],
+      "plain": false,
+      "slotScope": "{ row }",
+      "slotTarget": "\\"default\\"",
+      "slotTargetDynamic": false
+    }
+  },
+  "plain": false,
+  "static": false,
+  "staticRoot": false
+}"
+`;

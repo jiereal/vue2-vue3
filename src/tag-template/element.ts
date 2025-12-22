@@ -1,11 +1,10 @@
-import t from '@babel/types'
+import * as t from '@babel/types'
 import { ASTElement, ASTNode } from 'vue-template-compiler'
 import { genAttrs } from './attrs'
 import { genComponent } from './component'
 import { createLogger } from './logger'
 import { genSlot } from './slot'
 import { wrapFor } from './v-for'
-import { makeConditional } from './v-if'
 import { genModel } from './v-model'
 import { genEvents } from './v-on'
 const debug = createLogger('element')
@@ -30,10 +29,7 @@ export function buildElement(el: ASTElement): t.JSXElement | t.JSXFragment {
     return t.jsxFragment(t.jsxOpeningFragment(), t.jsxClosingFragment(), [])
   }
 
-  // v-if 链条
-  if (el.ifConditions) {
-    return makeConditional(el) as any
-  }
+  // v-if 链条交由外层处理，这里不再重复调用 makeConditional
 
   // 动态组件
   const dynamic = genComponent(el)
@@ -41,7 +37,12 @@ export function buildElement(el: ASTElement): t.JSXElement | t.JSXFragment {
 
   // slot
   const slotNode = genSlot(el)
-  if (slotNode) return slotNode as any
+  if (slotNode) return slotNode
+
+  // ----- 新增：静态根节点优化提示 -----
+  let staticHint: 'staticRoot' | 'once' | null = null
+  if (el.staticRoot) staticHint = 'staticRoot'
+  if (el.once) staticHint = 'once'
 
   // 1. 开标签（属性收口到 genAttrs）
   const opening = t.jsxOpeningElement(
@@ -64,9 +65,37 @@ export function buildElement(el: ASTElement): t.JSXElement | t.JSXFragment {
     | t.JSXText
   )[]
 
-  const jsx = t.jsxElement(opening, closing, children)
+  // 4. 根节点优化：无 parent 时包一层 Fragment，避免 React 单根限制
+  const jsx = el.parent
+    ? t.jsxElement(opening, closing, children)
+    : t.jsxFragment(t.jsxOpeningFragment(), t.jsxClosingFragment(), [
+        t.jsxElement(opening, closing, children),
+      ])
+
   debug('buildElement exit, tag=%s', el.tag)
   return jsx
+}
+
+/** 快捷工厂：带行内 style 的 element */
+export function buildElementWithStyle(
+  el: ASTElement,
+  inlineStyle: Record<string, string | number>
+): t.JSXElement | t.JSXFragment {
+  const node = buildElement(el) as t.JSXElement
+  // 给 openingElement 追加 style 属性
+  node.openingElement.attributes.push(
+    t.jsxAttribute(
+      t.jsxIdentifier('style'),
+      t.jsxExpressionContainer(
+        t.objectExpression(
+          Object.entries(inlineStyle).map(([k, v]) =>
+            t.objectProperty(t.identifier(k), t.stringLiteral(String(v)))
+          )
+        )
+      )
+    )
+  )
+  return node
 }
 
 /** ASTNode → JSX 的子节点 */
