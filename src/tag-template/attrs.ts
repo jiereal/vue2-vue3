@@ -16,11 +16,11 @@ const debug = createLogger('attrs')
  * 各子生成器优先返回 null，表示无可生成内容
  */
 export function genAttrs(el: ASTElement): t.JSXAttribute[] {
-  debugger
   debug('genAttrs enter, tag=%s, staticAttrs=%j', el.tag, el.attrs?.length)
   const attrs: t.JSXAttribute[] = []
 
   Object.entries(el.attrsMap || {}).forEach(([name, value]) => {
+    if (name.startsWith('v-')) return
     if (name.startsWith(':')) {
       attrs.push(
         ...parseString(String(value)).map(attr => {

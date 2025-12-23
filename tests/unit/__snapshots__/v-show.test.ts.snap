@@ -1,0 +1,73 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`v-show 将 v-show 表达式转为 style.display 控制 1`] = `
+{
+  "expression": {
+    "properties": [
+      {
+        "computed": false,
+        "decorators": null,
+        "key": {
+          "name": "display",
+          "type": "Identifier",
+        },
+        "shorthand": false,
+        "type": "ObjectProperty",
+        "value": {
+          "alternate": {
+            "type": "StringLiteral",
+            "value": "none",
+          },
+          "consequent": {
+            "name": "undefined",
+            "type": "Identifier",
+          },
+          "test": {
+            "name": "showFlag",
+            "type": "Identifier",
+          },
+          "type": "ConditionalExpression",
+        },
+      },
+    ],
+    "type": "ObjectExpression",
+  },
+  "type": "JSXExpressionContainer",
+}
+`;
+
+exports[`v-show 快照：复杂表达式 1`] = `
+{
+  "expression": {
+    "properties": [
+      {
+        "computed": false,
+        "decorators": null,
+        "key": {
+          "name": "display",
+          "type": "Identifier",
+        },
+        "shorthand": false,
+        "type": "ObjectProperty",
+        "value": {
+          "alternate": {
+            "type": "StringLiteral",
+            "value": "none",
+          },
+          "consequent": {
+            "name": "undefined",
+            "type": "Identifier",
+          },
+          "test": {
+            "name": "list.length && !loading",
+            "type": "Identifier",
+          },
+          "type": "ConditionalExpression",
+        },
+      },
+    ],
+    "type": "ObjectExpression",
+  },
+  "type": "JSXExpressionContainer",
+}
+`;

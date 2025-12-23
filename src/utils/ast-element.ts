@@ -1,4 +1,15 @@
-import { ASTElement } from 'vue-template-compiler'
+import type { ASTElement } from 'vue-template-compiler'
+
+export function getAndRemoveAttr(
+  el: ASTElement,
+  name: string
+): string | undefined {
+  const idx = el.attrsList.findIndex(attr => attr.name === name)
+  if (idx === -1) return undefined
+  const value = el.attrsList[idx].value
+  el.attrsList.splice(idx, 1)
+  return value
+}
 
 export interface TraverseOptions {
   enter?: (node: ASTElement, parent?: ASTElement) => void

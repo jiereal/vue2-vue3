@@ -11,7 +11,7 @@ const debug = createLogger('v-for')
 export function wrapFor(
   el: ASTElement,
   inner: (e: ASTElement) => t.JSXElement | t.JSXFragment
-): t.JSXFragment {
+): t.JSXExpressionContainer {
   debug(
     'wrapFor enter, for=%s, alias=%s, iterator1=%s',
     el.for,
@@ -27,7 +27,5 @@ export function wrapFor(
     [t.arrowFunctionExpression(iter, inner({ ...el, for: undefined }))]
   )
   debug('wrapFor exit')
-  return t.jsxFragment(t.jsxOpeningFragment(), t.jsxClosingFragment(), [
-    t.jsxExpressionContainer(mapCall),
-  ])
+  return t.jsxExpressionContainer(mapCall)
 }

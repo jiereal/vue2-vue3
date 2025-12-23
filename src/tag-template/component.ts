@@ -9,7 +9,25 @@ const debug = createLogger('component')
  */
 export function genComponent(el: ASTElement): t.JSXElement | null {
   debug('genComponent enter, tag=%s, component=%s', el.tag, el.component)
-  // TODO: 解析 el.component / el.attrsMap.is
-  debug('genComponent exit — not implemented')
-  return null
+
+  // 1. 取 :is 表达式
+  const isExp = el.attrsMap?.is || el.component
+  if (!isExp) {
+    debug('genComponent exit — no :is expression')
+    return null
+  }
+
+  // 2. 构造动态标签名：<isExp ...>
+  const opening = t.jsxOpeningElement(
+    t.jsxIdentifier(isExp),
+    [], // attributes 由外层统一收集，这里只负责标签名
+    false // 非自闭合
+  )
+  const closing = t.jsxClosingElement(t.jsxIdentifier(isExp))
+
+  // 3. 子节点由外层统一填充，这里只负责骨架
+  const jsxEl = t.jsxElement(opening, closing, [], false)
+
+  debug('genComponent exit')
+  return jsxEl
 }

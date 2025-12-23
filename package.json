@@ -16,8 +16,8 @@
     "test": "jest",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "test:watch": "jest --watch",
-    "demo": "ts-node src/tag-template/index.ts",
-    "debug": "node --inspect-brk -r ts-node/register src/tag-template/index.ts"
+    "demo": "ts-node -r tsconfig-paths/register src/tag-template/index.ts",
+    "debug": "node --inspect-brk -r ts-node/register -r tsconfig-paths/register src/tag-template/index.ts"
   },
   "devDependencies": {
     "@babel/core": "^7.28.5",
@@ -39,6 +39,7 @@
     "prettier": "^3.7.4",
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3",
     "vue-template-compiler": "^2.7.16"
   },

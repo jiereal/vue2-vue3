@@ -38,8 +38,22 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
+    /* ???? */
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+      "@/tag-template": [
+        "src/tag-template"
+      ],
+      "@/utils": [
+        "src/utils"
+      ]
+    }
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "tests/unit/*.test.ts"
   ]
 }

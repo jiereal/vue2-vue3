@@ -21,7 +21,6 @@ const objExpression = t.objectExpression([t.objectProperty(t.identifier('test'),
 const container = t.jsxExpressionContainer(objExpression);
 
 
-
 const code = generate(container).code;
 debugger;
 

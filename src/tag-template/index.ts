@@ -16,9 +16,7 @@ export interface TemplateResult {
  */
 export function handleTemplate(templateStr: string | null): string | null {
   if (typeof templateStr !== 'string') return null
-  const trimmed = templateStr.trim()
-  if (!trimmed) return null
-  const { ast } = compile(trimmed)
+  const { ast } = compile(templateStr.trim())
 
   if (!ast) return null
 
@@ -34,9 +32,34 @@ export function handleTemplate(templateStr: string | null): string | null {
 if (module === require.main) {
   console.log(
     handleTemplate(`<div class="test" :class="{[cls]: true, class2: var2}" data-test=1  v-show="vShow" :style="{background: this.backgroundColor}">
-    <div :class="test" v-if="test">test </div>
+    <div :class="['review', $getOverdueClass(item)]" v-if="test">test </div>
     <div v-else-if="test2">test </div>
+   
     <div v-else>else </div>
+     <div :class="[
+        \`status_\${data.status}\`,
+        {
+          'tree-node-card-focus': !data.title,
+          active: data.oid === oid,
+          sub: data.relatedName !== '父级',
+        },
+      ]">test</div>
+      <span class="tagClass" v-for="(tag, idx) in showTags(child)" :key="idx">{{ tag }}</span>
+    <component
+      v-if="milestoneId"
+      :is="componentName"
+      :target="target"
+      :objectId="target.oid"
+      @refresh="refreshList"
+      :mid="milestoneId"
+      :isProjectManagement="isProjectManagement"
+      :userList="getUsers()"
+      :handleRight="handleRight()"
+      :isQuick="isQuick"
+      :normList="normList"
+      @close="close"
+      :bindReview="bindReview"
+    ></component>
     </div>`)
   )
 }
