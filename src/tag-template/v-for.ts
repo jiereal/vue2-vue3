@@ -10,7 +10,7 @@ const debug = createLogger('v-for')
  * */
 export function wrapFor(
   el: ASTElement,
-  inner: (e: ASTElement) => t.JSXElement
+  inner: (e: ASTElement) => t.JSXElement | t.JSXFragment
 ): t.JSXFragment {
   debug(
     'wrapFor enter, for=%s, alias=%s, iterator1=%s',

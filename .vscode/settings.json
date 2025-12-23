@@ -11,6 +11,11 @@
   ],
   "eslint.useFlatConfig": false,
   "[typescript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  }
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.foldingStrategy": "auto"
+  },
+  // 让 VS Code 识别 //#region 手写折叠块
+  "editor.foldingRangeProvider.include": true,
+  // 打开文件时默认折叠到“区域”级别（1=区域，2=定义，3=无）
+  "editor.foldingLevel": 1
 }

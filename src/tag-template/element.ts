@@ -5,12 +5,16 @@ import { genComponent } from './component'
 import { createLogger } from './logger'
 import { genSlot } from './slot'
 import { wrapFor } from './v-for'
+import { makeConditional } from './v-if'
 import { genModel } from './v-model'
 import { genEvents } from './v-on'
 const debug = createLogger('element')
 
 /** 递归下降构建普通 JSXElement */
-export function buildElement(el: ASTElement): t.JSXElement | t.JSXFragment {
+export function buildElement(
+  el: ASTElement,
+  options: { skipIf?: boolean } = {}
+): t.JSXElement | t.JSXFragment | t.JSXExpressionContainer {
   debug(
     'buildElement enter, tag=%s, for=%s, ifConditions=%j',
     el.tag,
@@ -21,7 +25,16 @@ export function buildElement(el: ASTElement): t.JSXElement | t.JSXFragment {
   if (el.for) {
     debug('hit v-for, early return Fragment')
     // 直接返回 Fragment，不再走后续 buildElement
-    return wrapFor(el, e => buildElement({ ...e, for: undefined }))
+    return wrapFor(
+      el,
+      e => buildElement({ ...e, for: undefined }) as t.JSXFragment
+    )
+  }
+
+  // v-if 链处理：与 v-for 保持一致，及早 return
+  if (!options.skipIf && el.ifConditions && el.ifConditions.length) {
+    debug('hit v-if chain, early return ConditionalExpression')
+    return makeConditional(el, options)
   }
 
   // 兜底：无 tag 直接返回空 Fragment
@@ -101,7 +114,7 @@ export function buildElementWithStyle(
 /** ASTNode → JSX 的子节点 */
 function astNodeToJsx(
   node: ASTNode
-): t.JSXElement | t.JSXExpressionContainer | t.JSXText | null {
+): t.JSXElement | t.JSXFragment | t.JSXExpressionContainer | t.JSXText | null {
   switch (node.type) {
     case 1:
       return buildElement(node)

@@ -16,13 +16,15 @@
     "test": "jest",
     "test:ci": "jest --ci --coverage --watchAll=false",
     "test:watch": "jest --watch",
-    "inspect": "ts-node src/inspect-demo.ts",
-    "debug": "node --inspect-brk -r ts-node/register src/inspect-demo.ts"
+    "demo": "ts-node src/tag-template/index.ts",
+    "debug": "node --inspect-brk -r ts-node/register src/tag-template/index.ts"
   },
   "devDependencies": {
+    "@babel/core": "^7.28.5",
     "@babel/parser": "^7.28.5",
     "@babel/types": "^7.28.5",
     "@types/jest": "^30.0.0",
+    "@types/mocha": "^10.0.10",
     "@types/node": "^25.0.3",
     "@typescript-eslint/eslint-plugin": "^8.50.0",
     "@typescript-eslint/parser": "^8.50.0",
@@ -42,6 +44,7 @@
   },
   "dependencies": {
     "@babel/template": "^7.27.2",
-    "debug": "^4.4.3"
+    "debug": "^4.4.3",
+    "lodash": "^4.17.21"
   }
 }

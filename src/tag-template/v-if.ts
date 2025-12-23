@@ -9,23 +9,37 @@ const debug = createLogger('v-if')
  * 入口：el.ifConditions
  */
 export function makeConditional(
-  el: ASTElement
-): t.ConditionalExpression | t.JSXElement {
+  el: ASTElement,
+  options: { skipIf?: boolean } = {}
+): t.JSXExpressionContainer | null {
   debug('makeConditional enter, ifConditions=%j', el.ifConditions?.length)
   if (!el.ifConditions || el.ifConditions.length === 0) {
     debug('no ifConditions, skip')
     // 无 v-if，回退到普通元素构建
-    return null as any // 由外层兜底
+    return null // 由外层兜底
   }
   const [first, ...rest] = el.ifConditions
   debug('processing first condition exp=%s', first.exp)
+  const result = buildElement(first.block, { skipIf: true })
+  let expression: t.JSXElement | t.Expression | t.JSXFragment = null
+
+  if (t.isJSXExpressionContainer(result)) {
+    if (t.isJSXEmptyExpression(result)) {
+      throw new Error('unexpected empty expression')
+    }
+
+    expression = result.expression as t.Expression
+  } else {
+    expression = result
+  }
   const cond = t.conditionalExpression(
     first.exp ? t.identifier(first.exp) : t.booleanLiteral(true),
-    buildElement(first.block), // 假设外部已实现 buildElement
+    expression, // 假设外部已实现 buildElement
     rest.length
-      ? makeConditional({ ...el, ifConditions: rest } as any)
+      ? (makeConditional({ ...el, ifConditions: rest } as any) as any)
+          .expression
       : t.nullLiteral()
   )
   debug('makeConditional exit')
-  return cond
+  return t.jsxExpressionContainer(cond)
 }
