@@ -44,6 +44,12 @@ if (module === require.main) {
     handleTemplate(`
     
   <div class="test" :class="{[cls]: true, class2: var2}" data-test=1  v-show="vShow" :style="{background: this.backgroundColor}">
+   <component
+        v-if="milestoneId"
+        :is="componentName"
+        @close="close"
+        :bindReview="bindReview"
+      ></component>
     <div>123 </div>
     <div :class="['review', $getOverdueClass(item)]" v-if="test">test </div>
     <div v-else-if="test2">test </div>
@@ -57,12 +63,7 @@ if (module === require.main) {
         },
       ]">test</div>
       <span class="tagClass" v-for="(tag, idx) in showTags(child)" :key="idx">{{ tag }}</span>
-      <component
-        v-if="milestoneId"
-        :is="componentName"
-        @close="close"
-        :bindReview="bindReview"
-      ></component>
+     
       <div v-bind="{ id: someProp, 'other-attr': otherProp }">123</div>
       <img v-bind:src="imageSrc" />
       <button v-bind:[key]="value">动态key v-bind</button>

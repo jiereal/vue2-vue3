@@ -1,5 +1,4 @@
-import { isBuiltInElement } from '@/utils/ast-element'
-import { kebabToCamel, upperFisrt } from '@/utils/string'
+import { getTag } from '@/utils/ast-element'
 import * as t from '@babel/types'
 import { ASTElement, ASTNode } from 'vue-template-compiler'
 import { genAttrs } from './attrs'
@@ -17,12 +16,9 @@ export function buildElement(
   el: ASTElement,
   options: { skipIf?: boolean } = {}
 ): t.JSXElement | t.JSXFragment | t.JSXExpressionContainer {
-  const tag = isBuiltInElement(el.tag)
-    ? el.tag
-    : upperFisrt(kebabToCamel(el.tag))
   debug(
     'buildElement enter, tag=%s, for=%s, ifConditions=%j',
-    tag,
+    getTag(el),
     el.for,
     el.ifConditions?.length
   )
@@ -43,15 +39,14 @@ export function buildElement(
   }
 
   // 兜底：无 tag 直接返回空 Fragment
-  if (!tag) {
+  if (!getTag(el)) {
     return t.jsxFragment(t.jsxOpeningFragment(), t.jsxClosingFragment(), [])
   }
 
   // v-if 链条交由外层处理，这里不再重复调用 makeConditional
 
   // 动态组件
-  const dynamic = genComponent(el)
-  if (dynamic) return dynamic
+  genComponent(el)
 
   // slot
   const slotNode = genSlot(el)
@@ -61,10 +56,10 @@ export function buildElement(
   let staticHint: 'staticRoot' | 'once' | null = null
   if (el.staticRoot) staticHint = 'staticRoot'
   if (el.once) staticHint = 'once'
-
+  debugger
   // 1. 开标签（属性收口到 genAttrs）
   const opening = t.jsxOpeningElement(
-    t.jsxIdentifier(tag),
+    t.jsxIdentifier(getTag(el)),
     [
       ...genAttrs(el), // 静态属性 + class/style + v-show/v-text/v-html/v-once/v-pre/v-cloak
       ...genEvents(el), // v-on
@@ -74,7 +69,7 @@ export function buildElement(
   )
 
   // 2. 闭标签
-  const closing = t.jsxClosingElement(t.jsxIdentifier(tag))
+  const closing = t.jsxClosingElement(t.jsxIdentifier(getTag(el)))
 
   // 3. 子节点
   const children = (el.children || []).map(astNodeToJsx).filter(Boolean) as (
@@ -90,7 +85,7 @@ export function buildElement(
         t.jsxElement(opening, closing, children),
       ])
 
-  debug('buildElement exit, tag=%s', tag)
+  debug('buildElement exit, tag=%s', getTag(el))
   return jsx
 }
 

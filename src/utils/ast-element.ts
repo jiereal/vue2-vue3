@@ -1,4 +1,5 @@
 import type { ASTElement } from 'vue-template-compiler'
+import { kebabToCamel, upperFisrt } from './string'
 
 export function getAttr(el: ASTElement, name: string): string | undefined {
   return el.attrsMap[name]
@@ -153,4 +154,8 @@ export function isCustomComponent(el: ASTElement): boolean {
 
   // 4. 检查是否在 HTML 内置标签列表中
   return !isBuiltInElement(tag)
+}
+
+export function getTag(el: ASTElement): string {
+  return isBuiltInElement(el.tag) ? el.tag : upperFisrt(kebabToCamel(el.tag))
 }
