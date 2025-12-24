@@ -22,6 +22,14 @@ export function parseString(
   }
 }
 
+/**
+ * 将kebab-case字符串转换为camelCase格式
+ *
+ * @param str - 需要转换的kebab-case格式字符串
+ * @returns 转换后的camelCase格式字符串
+ * @example
+ * kebabToCamel('hello-world') // 返回 'helloWorld'
+ */
 export function kebabToCamel(str: string): string {
   return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
 }

@@ -1,3 +1,5 @@
+import { isBuiltInElement } from '@/utils/ast-element'
+import { kebabToCamel, upperFisrt } from '@/utils/string'
 import * as t from '@babel/types'
 import { ASTElement, ASTNode } from 'vue-template-compiler'
 import { genAttrs } from './attrs'
@@ -15,9 +17,12 @@ export function buildElement(
   el: ASTElement,
   options: { skipIf?: boolean } = {}
 ): t.JSXElement | t.JSXFragment | t.JSXExpressionContainer {
+  const tag = isBuiltInElement(el.tag)
+    ? el.tag
+    : upperFisrt(kebabToCamel(el.tag))
   debug(
     'buildElement enter, tag=%s, for=%s, ifConditions=%j',
-    el.tag,
+    tag,
     el.for,
     el.ifConditions?.length
   )
@@ -38,7 +43,7 @@ export function buildElement(
   }
 
   // 兜底：无 tag 直接返回空 Fragment
-  if (!el.tag) {
+  if (!tag) {
     return t.jsxFragment(t.jsxOpeningFragment(), t.jsxClosingFragment(), [])
   }
 
@@ -59,7 +64,7 @@ export function buildElement(
 
   // 1. 开标签（属性收口到 genAttrs）
   const opening = t.jsxOpeningElement(
-    t.jsxIdentifier(el.tag),
+    t.jsxIdentifier(tag),
     [
       ...genAttrs(el), // 静态属性 + class/style + v-show/v-text/v-html/v-once/v-pre/v-cloak
       ...genEvents(el), // v-on
@@ -69,7 +74,7 @@ export function buildElement(
   )
 
   // 2. 闭标签
-  const closing = t.jsxClosingElement(t.jsxIdentifier(el.tag))
+  const closing = t.jsxClosingElement(t.jsxIdentifier(tag))
 
   // 3. 子节点
   const children = (el.children || []).map(astNodeToJsx).filter(Boolean) as (
@@ -85,7 +90,7 @@ export function buildElement(
         t.jsxElement(opening, closing, children),
       ])
 
-  debug('buildElement exit, tag=%s', el.tag)
+  debug('buildElement exit, tag=%s', tag)
   return jsx
 }
 

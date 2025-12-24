@@ -1,3 +1,4 @@
+import { kebabToCamel } from '@/utils/string'
 import * as t from '@babel/types'
 import { ASTElement } from 'vue-template-compiler'
 import { createLogger } from './logger'
@@ -11,12 +12,14 @@ export function genComponent(el: ASTElement): t.JSXElement | null {
   debug('genComponent enter, tag=%s, component=%s', el.tag, el.component)
 
   // 1. 取 :is 表达式
-  const isExp = el.attrsMap?.is || el.component
+  let isExp = el.attrsMap?.is || el.attrsMap?.['v-bind:is'] || el.component
   if (!isExp) {
     debug('genComponent exit — no :is expression')
     return null
   }
+  debugger
 
+  isExp = kebabToCamel(isExp)
   // 2. 构造动态标签名：<isExp ...>
   const opening = t.jsxOpeningElement(
     t.jsxIdentifier(isExp),

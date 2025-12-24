@@ -42,11 +42,11 @@ export function handleTemplate(templateStr: string | null): string | null {
 if (module === require.main) {
   console.log(
     handleTemplate(`
-      
-      <div class="test" :class="{[cls]: true, class2: var2}" data-test=1  v-show="vShow" :style="{background: this.backgroundColor}">
+    
+  <div class="test" :class="{[cls]: true, class2: var2}" data-test=1  v-show="vShow" :style="{background: this.backgroundColor}">
+    <div>123 </div>
     <div :class="['review', $getOverdueClass(item)]" v-if="test">test </div>
     <div v-else-if="test2">test </div>
-   
     <div v-else>else </div>
      <div :class="[
         \`status_\${data.status}\`,
@@ -67,9 +67,11 @@ if (module === require.main) {
       <img v-bind:src="imageSrc" />
       <button v-bind:[key]="value">动态key v-bind</button>
       <div v-bind:text-content.prop="text"></div>
-      <child-component v-bind="$props"></child-component>
+      
+      <component v-bind:is="currentTabComponent"></component>
       <div v-bind:text.sync="text"></div>
       <div v-bind.sync="text"></div>
+      <child-component v-bind="$props"></child-component>
     </div>`)
   )
 }
