@@ -21,3 +21,11 @@ export function parseString(
     return [t.jsxExpressionContainer(expression)]
   }
 }
+
+export function kebabToCamel(str: string): string {
+  return str.replace(/-([a-z])/g, (_, c) => c.toUpperCase())
+}
+
+export function upperFisrt(str: string): string {
+  return str.charAt(0).toUpperCase() + str.slice(1)
+}

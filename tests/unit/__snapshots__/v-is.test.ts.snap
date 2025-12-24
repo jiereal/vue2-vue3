@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`v-is 快照：动态组件写法 1`] = `"<><div msg="msg" is={currentComponent}></div></>;"`;

@@ -22,8 +22,26 @@ exports[`v-show 将 v-show 表达式转为 style.display 控制 1`] = `
             "name": "undefined",
             "type": "Identifier",
           },
-          "test": {
+          "test": Node {
+            "comments": [],
+            "end": 8,
+            "errors": [],
+            "loc": SourceLocation {
+              "end": Position {
+                "column": 8,
+                "index": 8,
+                "line": 1,
+              },
+              "filename": undefined,
+              "identifierName": "showFlag",
+              "start": Position {
+                "column": 0,
+                "index": 0,
+                "line": 1,
+              },
+            },
             "name": "showFlag",
+            "start": 0,
             "type": "Identifier",
           },
           "type": "ConditionalExpression",
@@ -58,9 +76,128 @@ exports[`v-show 快照：复杂表达式 1`] = `
             "name": "undefined",
             "type": "Identifier",
           },
-          "test": {
-            "name": "list.length && !loading",
-            "type": "Identifier",
+          "test": Node {
+            "comments": [],
+            "end": 23,
+            "errors": [],
+            "left": Node {
+              "computed": false,
+              "end": 11,
+              "loc": SourceLocation {
+                "end": Position {
+                  "column": 11,
+                  "index": 11,
+                  "line": 1,
+                },
+                "filename": undefined,
+                "identifierName": undefined,
+                "start": Position {
+                  "column": 0,
+                  "index": 0,
+                  "line": 1,
+                },
+              },
+              "object": Node {
+                "end": 4,
+                "loc": SourceLocation {
+                  "end": Position {
+                    "column": 4,
+                    "index": 4,
+                    "line": 1,
+                  },
+                  "filename": undefined,
+                  "identifierName": "list",
+                  "start": Position {
+                    "column": 0,
+                    "index": 0,
+                    "line": 1,
+                  },
+                },
+                "name": "list",
+                "start": 0,
+                "type": "Identifier",
+              },
+              "property": Node {
+                "end": 11,
+                "loc": SourceLocation {
+                  "end": Position {
+                    "column": 11,
+                    "index": 11,
+                    "line": 1,
+                  },
+                  "filename": undefined,
+                  "identifierName": "length",
+                  "start": Position {
+                    "column": 5,
+                    "index": 5,
+                    "line": 1,
+                  },
+                },
+                "name": "length",
+                "start": 5,
+                "type": "Identifier",
+              },
+              "start": 0,
+              "type": "MemberExpression",
+            },
+            "loc": SourceLocation {
+              "end": Position {
+                "column": 23,
+                "index": 23,
+                "line": 1,
+              },
+              "filename": undefined,
+              "identifierName": undefined,
+              "start": Position {
+                "column": 0,
+                "index": 0,
+                "line": 1,
+              },
+            },
+            "operator": "&&",
+            "right": Node {
+              "argument": Node {
+                "end": 23,
+                "loc": SourceLocation {
+                  "end": Position {
+                    "column": 23,
+                    "index": 23,
+                    "line": 1,
+                  },
+                  "filename": undefined,
+                  "identifierName": "loading",
+                  "start": Position {
+                    "column": 16,
+                    "index": 16,
+                    "line": 1,
+                  },
+                },
+                "name": "loading",
+                "start": 16,
+                "type": "Identifier",
+              },
+              "end": 23,
+              "loc": SourceLocation {
+                "end": Position {
+                  "column": 23,
+                  "index": 23,
+                  "line": 1,
+                },
+                "filename": undefined,
+                "identifierName": undefined,
+                "start": Position {
+                  "column": 15,
+                  "index": 15,
+                  "line": 1,
+                },
+              },
+              "operator": "!",
+              "prefix": true,
+              "start": 15,
+              "type": "UnaryExpression",
+            },
+            "start": 0,
+            "type": "LogicalExpression",
           },
           "type": "ConditionalExpression",
         },

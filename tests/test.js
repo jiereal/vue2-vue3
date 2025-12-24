@@ -4,11 +4,11 @@ const {generate} = require('@babel/generator');
 
 const src = `
   const App = () => {
-    return <div className={{test: 1}}>{msg}</div>;
+    return <text-document {...(Object.keys(doc).reduce(function(key, value) {return {[key]: doc[key], [\`onUpdate\${key}\`]: ($event) => doc[key] = $event}}, {}))}></text-document>;
   };
 `;
 
-const ast = parser.parse(src, {
+const ast = parser.parse(`var a = {...(Object.keys(doc).reduce(function(key, value) {return {[key]: doc[key], [\`onUpdate\${key}\`]: ($event) => doc[key] = $event}}, {}))}`, {
   sourceType: 'module',
   plugins: ['jsx'],   // ← 关键
 });

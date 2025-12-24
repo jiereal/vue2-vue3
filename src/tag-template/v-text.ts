@@ -9,7 +9,14 @@ const debug = createLogger('v-text')
  */
 export function genVText(el: ASTElement): t.JSXAttribute | null {
   debug('genVText enter, tag=%s', el.tag)
-  // TODO: 将 v-text 转换为 children 文本节点
-  debug('genVText exit — not implemented')
-  return null
+
+  const textExp = el.attrsMap?.['v-text']
+  if (!textExp) return null
+
+  debug('genVText exit')
+  // 返回 {textExp} 作为唯一子节点
+  return t.jsxAttribute(
+    t.jsxIdentifier('v-text'),
+    t.jsxExpressionContainer(textExp)
+  )
 }

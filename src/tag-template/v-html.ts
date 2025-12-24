@@ -9,7 +9,18 @@ const debug = createLogger('v-html')
  */
 export function genVHtml(el: ASTElement): t.JSXAttribute | null {
   debug('genVHtml enter, tag=%s', el.tag)
-  // TODO: 将 v-html 转换为 dangerouslySetInnerHTML
-  debug('genVHtml exit — not implemented')
-  return null
+
+  const htmlExp = el.attrsMap?.['v-html']
+  if (!htmlExp) return null
+
+  // dangerouslySetInnerHTML={{ __html: htmlExp }}
+  const innerHTML = t.objectExpression([
+    t.objectProperty(t.identifier('__html'), t.identifier(htmlExp)),
+  ])
+
+  debug('genVHtml exit')
+  return t.jsxAttribute(
+    t.jsxIdentifier('dangerouslySetInnerHTML'),
+    t.jsxExpressionContainer(innerHTML)
+  )
 }
