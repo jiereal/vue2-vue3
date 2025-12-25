@@ -4,6 +4,7 @@ import { parseString } from '../utils/string'
 import { createLogger } from './logger'
 import { genVBind } from './v-bind'
 import { genVCloak } from './v-cloak'
+import { genVCustom } from './v-directive'
 import { genVHtml } from './v-html'
 import { genVIs } from './v-is'
 import { genVMemo } from './v-memo'
@@ -70,6 +71,16 @@ export function genAttrs(
   if (vMemo) attrs.push(vMemo)
   const vIs = genVIs(el)
   if (vIs) attrs.push(vIs)
+
+  // 自定义指令：返回 withDirectives 所需二维数组
+  const customDirs = genVCustom(el)
+  if (customDirs)
+    attrs.push(
+      t.jsxAttribute(
+        t.jsxIdentifier('data-v-custom-dirs'),
+        t.jsxExpressionContainer(customDirs)
+      )
+    )
 
   debug('genAttrs exit, total=%d', attrs.length)
   return attrs

@@ -72,6 +72,9 @@ if (module === require.main) {
       <div v-bind:text.sync="text"></div>
       <div v-bind.sync="text"></div>
       <child-component v-bind="$props"></child-component>
+      <div v-demo:foo.a.b="message">指令1</div>
+      <div v-mydirective:[argument]="value">指令2</div>
+      <div v-demo="{ color: 'white', text: 'hello!' }">指令3</div>
     </div>`)
   )
 }
