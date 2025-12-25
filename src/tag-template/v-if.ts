@@ -36,8 +36,8 @@ export function makeConditional(
     first.exp ? t.identifier(first.exp) : t.booleanLiteral(true),
     expression, // 假设外部已实现 buildElement
     rest.length
-      ? (makeConditional({ ...el, ifConditions: rest } as any) as any)
-          .expression
+      ? (makeConditional({ ...el, ifConditions: rest })
+          .expression as t.Expression)
       : t.nullLiteral()
   )
   debug('makeConditional exit')

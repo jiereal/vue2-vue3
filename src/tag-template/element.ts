@@ -112,7 +112,7 @@ export function buildElementWithStyle(
 }
 
 /** ASTNode → JSX 的子节点 */
-function astNodeToJsx(
+export function astNodeToJsx(
   node: ASTNode
 ): t.JSXElement | t.JSXFragment | t.JSXExpressionContainer | t.JSXText | null {
   switch (node.type) {
